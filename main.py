@@ -34,3 +34,8 @@ def root():
 @app.exception_handler(Exception)
 async def unhandled(request: Request, exc: Exception):
     return JSONResponse(status_code=500, content={"detail": f"Internal error: {exc}"})
+
+try:
+        seed()  # Vercel serverless: ensure tables/admin on cold start
+except Exception:
+        pass
